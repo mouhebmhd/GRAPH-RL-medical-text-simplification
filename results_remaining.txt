@@ -1,0 +1,50 @@
+done copy
+done rules_all
+done greedy
+done sipg0
+done sipg1
+done sipg2
+done sipg3
+done sipg4
+
+system      SARI   hit%   FKGL      S  changed%  verif%  fallback%
+copy        49.28   46.7  13.64  0.517      0.0   100.0      0.0
+rules_all   46.63   46.1  12.84  0.576     38.3   100.0      0.0
+greedy      46.93   46.2  12.87  0.575     36.3   100.0      0.0
+sipg0       47.39   46.1  13.02  0.569     35.7   100.0      0.0
+sipg1       46.82   46.1  12.90  0.573     37.0   100.0      0.0
+sipg2       47.21   46.1  12.95  0.572     35.7   100.0      0.0
+sipg3       46.91   46.1  12.97  0.570     35.7   100.0      0.0
+sipg4       47.21   46.1  12.98  0.570     33.7   100.0      0.0
+
+paired differences: mean [95% CI] p_holm
+  sipg0 - copy sari             -1.892 [-2.877, -0.983] 0.0024
+  sipg0 - copy hit              -0.574 [-1.503, +0.164] 0.9578
+  sipg0 - copy S                +0.053 [+0.040, +0.066] 0.0024
+  greedy - copy sari            -2.351 [-3.450, -1.341] 0.0024
+  greedy - copy hit             -0.431 [-1.328, +0.270] 1.0000
+  greedy - copy S               +0.058 [+0.046, +0.071] 0.0024
+  sipg0 - rules_all sari        +0.755 [+0.204, +1.446] 0.0938
+  sipg0 - rules_all hit         +0.000 [+0.000, +0.000] 1.0000
+  sipg0 - rules_all S           -0.007 [-0.012, -0.003] 0.0192
+  sipg0 - greedy sari           +0.459 [-0.186, +1.217] 0.9578
+  sipg0 - greedy hit            -0.143 [-0.399, +0.000] 1.0000
+  sipg0 - greedy S              -0.005 [-0.011, -0.000] 0.3431
+
+critical preservation % (n)
+  sipg0 number 100.0 (68); unit 100.0 (31); negation 100.0 (35); hedge 100.0 (72); conditional 100.0 (14); drug 100.0 (2)
+  greedy number 100.0 (68); unit 100.0 (31); negation 100.0 (35); hedge 100.0 (72); conditional 100.0 (14); drug 100.0 (2)
+  rules_all number 100.0 (68); unit 100.0 (31); negation 100.0 (35); hedge 100.0 (72); conditional 100.0 (14); drug 100.0 (2)
+
+layman hit by node type (share)
+  sipg0 {'CPLX': '0.0% (n=273)', 'clause': '48.3% (n=149)', 'LEX': '100.0% (n=47)', 'NOM': '100.0% (n=1)'}
+  greedy {'CPLX': '0.0% (n=273)', 'clause': '51.0% (n=149)', 'LEX': '97.9% (n=47)', 'NOM': '100.0% (n=1)'}
+
+Test 24: outputs that differ on a second run: 0
+Test 10: % of outputs inside each profile's FKGL band (sipg0)
+  balanced                13.0
+  low_literacy            8.7
+  specialized_digital     23.3
+  specialized_functional  23.3
+  transitional            13.0
+  spiritual_first         13.0
