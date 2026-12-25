@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "realizer_in_loop": "rules",
+  "llm_model": null,
+  "gamma": 0.03,
+  "target_grade": 7.0,
+  "reward": "sari_layman_fkgl",
+  "reward_components": [
+   "sari",
+   "layman",
+   "fkgl_fit"
+  ],
+  "coverage_bonus": 0.0,
+  "reject_penalty": 0.1,
+  "scorer": "BandSuitabilityScorer",
+  "encoder": "ContentEncoder",
+  "iters": 100,
+  "episodes": 32,
+  "data": "data/medeasi_train.jsonl"
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "dR": 0.0,
+   "S": 0.5176658053498375,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.033452560000419636,
+   "d_vs_greedy": 0.020758821878080123,
+   "inv_vs_greedy": -0.2684563758389262,
+   "S_vs_greedy": -0.051587816136156484
+  },
+  {
+   "seed": 1,
+   "dR": 0.0,
+   "S": 0.5176658053498375,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.031849597042350596,
+   "d_vs_greedy": 0.020758821878080123,
+   "inv_vs_greedy": -0.2684563758389262,
+   "S_vs_greedy": -0.051587816136156484
+  },
+  {
+   "seed": 2,
+   "dR": 0.0,
+   "S": 0.5176658053498375,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.0356708043283826,
+   "d_vs_greedy": 0.020758821878080123,
+   "inv_vs_greedy": -0.2684563758389262,
+   "S_vs_greedy": -0.051587816136156484
+  },
+  {
+   "seed": 3,
+   "dR": 0.0,
+   "S": 0.5176658053498375,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.0241734027219898,
+   "d_vs_greedy": 0.020758821878080123,
+   "inv_vs_greedy": -0.2684563758389262,
+   "S_vs_greedy": -0.051587816136156484
+  },
+  {
+   "seed": 4,
+   "dR": 0.0,
+   "S": 0.5176658053498375,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.02964270948761254,
+   "d_vs_greedy": 0.020758821878080123,
+   "inv_vs_greedy": -0.2684563758389262,
+   "S_vs_greedy": -0.051587816136156484
+  }
+ ],
+ "summary": {
+  "dR": {
+   "mean": 0.0,
+   "std": 0.0,
+   "ci_half": 0.0
+  },
+  "d_vs_greedy": {
+   "mean": 0.020758821878080123,
+   "std": 0.0,
+   "ci_half": 0.0
+  },
+  "inv_vs_greedy": {
+   "mean": -0.2684563758389262,
+   "std": 0.0,
+   "ci_half": 0.0
+  },
+  "S_vs_greedy": {
+   "mean": -0.051587816136156484,
+   "std": 0.0,
+   "ci_half": 0.0
+  },
+  "sim": {
+   "mean": 1.0,
+   "std": 0.0,
+   "ci_half": 0.0
+  },
+  "preserved": {
+   "mean": 1.0,
+   "std": 0.0,
+   "ci_half": 0.0
+  }
+ },
+ "baselines": {
+  "greedy-readability": -0.020758821878080123,
+  "invoke-all": -0.12466804613926814,
+  "no-op (source)": 0.0
+ }
+}

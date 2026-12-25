@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "alpha": 0.05,
+    "blind_system": "reference",
+    "holm_family_size": 6,
+    "lexicon_file": "layman_lexicon.json",
+    "lexicon_sha256": "a593c674757b2de8d61fd0175833f78ed8f9d4acf8d823bf25589f6a5e70479d",
+    "min_n": 30,
+    "n_bootstrap": 5000,
+    "n_permutations": 5000,
+    "profiles_file": "profiles.json",
+    "profiles_sha256": "de9ba74ac1d66dbc542f98c3df34a85183d88f9bd93b850514782e88b2fbc043",
+    "seed": 0,
+    "shuffle_fallback_other_text": {},
+    "style_classifier": "heuristic-standin",
+    "tau": 4.0,
+    "texts_sha256": "6b1f314a93f77c613418f9a8007cc85e09f092371a4d48221ac92b3bf5ee19f8",
+    "version": "1.0.0",
+    "warnings": [
+      "copy: every output is identical to its source -> delta = 0 everywhere (personalisation had no measurable effect; report this as is)",
+      "style classifier is the built-in heuristic stand-in, NOT an independent trained model / separate LLM judge"
+    ],
+    "weights": {
+      "fkgl": 0.3,
+      "formality": 0.2,
+      "layman": 0.3,
+      "register": 0.2
+    }
+  },
+  "systems": {
+    "copy": {
+      "by_profile": {
+        "balanced": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.438279,
+          "mean_fit_source": 0.438279,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "low_literacy": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.346306,
+          "mean_fit_source": 0.346306,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "specialized_digital": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.509411,
+          "mean_fit_source": 0.509411,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "specialized_functional": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.507439,
+          "mean_fit_source": 0.507439,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "spiritual_first": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.438279,
+          "mean_fit_source": 0.438279,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "transitional": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "descriptive_only": false,
+          "mean_delta": 0.0,
+          "mean_fit_output": 0.438279,
+          "mean_fit_source": 0.438279,
+          "n": 300,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "identical_output_rate": 1.0,
+      "n_excluded": 0,
+      "null_output_rate": 1.0,
+      "overall": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n": 1800
+      }
+    }
+  }
+}

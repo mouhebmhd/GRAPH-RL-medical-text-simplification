@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "blind_system": "reference",
+    "seed": 0
+  },
+  "systems": {
+    "copy": {
+      "balanced": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": 0.06055,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      },
+      "low_literacy": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": 0.136337,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      },
+      "specialized_digital": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": -0.044364,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      },
+      "specialized_functional": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": -0.019802,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      },
+      "spiritual_first": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": 0.06055,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      },
+      "transitional": {
+        "delta_minus_shuffled_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_blind": 0.06055,
+        "mean_delta_minus_shuffled": 0.0,
+        "mean_delta_shuffled": 0.0,
+        "n_blind": 300,
+        "n_shuffled": 300
+      }
+    }
+  }
+}

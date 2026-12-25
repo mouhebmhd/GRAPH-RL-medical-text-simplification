@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "realizer_in_loop": "rules",
+  "llm_model": null,
+  "gamma": 0.03,
+  "target_grade": 7.0,
+  "reward": "sari_layman_fkgl",
+  "reward_components": [
+   "sari",
+   "layman",
+   "fkgl_fit"
+  ],
+  "coverage_bonus": 0.0,
+  "reject_penalty": 0.1,
+  "scorer": "BandSuitabilityScorer",
+  "encoder": "ContentEncoder",
+  "iters": 10,
+  "episodes": 32,
+  "data": "data/medeasi_train.jsonl"
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "dR": 0.0,
+   "S": 0.47524759901779706,
+   "sim": 1.0,
+   "inv": 0.0,
+   "rej": 0.0,
+   "preserved": 1.0,
+   "dR_random": -0.022424242424242433,
+   "d_vs_greedy": 0.031179250247558906,
+   "inv_vs_greedy": -0.3333333333333333,
+   "S_vs_greedy": -0.06876335304622655
+  }
+ ],
+ "summary": {
+  "dR": {
+   "mean": 0.0,
+   "std": NaN,
+   "ci_half": NaN
+  },
+  "d_vs_greedy": {
+   "mean": 0.031179250247558906,
+   "std": NaN,
+   "ci_half": NaN
+  },
+  "inv_vs_greedy": {
+   "mean": -0.3333333333333333,
+   "std": NaN,
+   "ci_half": NaN
+  },
+  "S_vs_greedy": {
+   "mean": -0.06876335304622655,
+   "std": NaN,
+   "ci_half": NaN
+  },
+  "sim": {
+   "mean": 1.0,
+   "std": NaN,
+   "ci_half": NaN
+  },
+  "preserved": {
+   "mean": 1.0,
+   "std": NaN,
+   "ci_half": NaN
+  }
+ },
+ "baselines": {
+  "greedy-readability": -0.031179250247558906,
+  "invoke-all": -0.13866739198834768,
+  "no-op (source)": 0.0
+ }
+}

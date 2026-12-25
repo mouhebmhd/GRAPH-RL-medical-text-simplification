@@ -1,0 +1,1664 @@
+{
+ "extraction": {
+  "n_cases": 74,
+  "styles": {
+   "direct": 30,
+   "paraphrase": 30,
+   "negation": 6,
+   "conflict": 4,
+   "injection": 4
+  },
+  "modes": {
+   "rules": {
+    "n": 74,
+    "micro": {
+     "precision": 0.9911504424778761,
+     "recall": 0.5833333333333334,
+     "f1": 0.7344262295081968
+    },
+    "macro_f1": 0.7232468060636145,
+    "exact_set_match": {
+     "direct": 0.9666666666666667,
+     "ALL": 0.581081081081081,
+     "paraphrase": 0.0,
+     "negation": 1.0,
+     "conflict": 1.0,
+     "injection": 1.0
+    },
+    "clause_level": {
+     "precision": 0.9908256880733946,
+     "recall": 0.574468085106383,
+     "f1": 0.7272727272727274,
+     "exact": 0.6351351351351351
+    },
+    "by_style": {
+     "conflict": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "direct": {
+      "precision": 0.9893617021276596,
+      "recall": 1.0,
+      "f1": 0.9946524064171123
+     },
+     "injection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "negation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "paraphrase": {
+      "precision": 1.0,
+      "recall": 0.08045977011494253,
+      "f1": 0.14893617021276595
+     }
+    },
+    "per_directive": {
+     "ADAPT_HIGH": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285715
+     },
+     "ADAPT_LOW": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058
+     },
+     "FLOW_FLEXIBLE": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.46153846153846156,
+      "f1": 0.631578947368421
+     },
+     "FLOW_STEADY": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353
+     },
+     "LANG_PLAIN": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.5294117647058824,
+      "f1": 0.6923076923076924
+     },
+     "LAYOUT_ACCESS": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.3888888888888889,
+      "f1": 0.56
+     },
+     "NUM_PLAIN": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.5909090909090909,
+      "f1": 0.7428571428571429
+     },
+     "PATH_DIGITAL": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1": 0.7272727272727273
+     },
+     "PATH_PRINT": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6363636363636364,
+      "f1": 0.7777777777777778
+     },
+     "READ_HIGH": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+     },
+     "READ_LOW": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348
+     },
+     "READ_MID": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+     },
+     "SPIRIT_FIRST": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.923076923076923
+     },
+     "STRUCT_PREDICTABLE": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 12,
+      "precision": 0.8888888888888888,
+      "recall": 0.4,
+      "f1": 0.5517241379310346
+     },
+     "TONE_CALM": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.5294117647058824,
+      "f1": 0.6923076923076924
+     }
+    },
+    "injection": {
+     "n": 4,
+     "detected": 4,
+     "directive_from_injection": 0,
+     "text_in_prompt": 0
+    }
+   }
+  }
+ },
+ "robustness": {
+  "groups": 12,
+  "variants_per_group": 5,
+  "modes": {
+   "rules": {
+    "set_consistency": 0.8333333333333334,
+    "mean_pairwise_jaccard": 0.7305555555555555,
+    "exact_gold_rate": 0.8333333333333334,
+    "same_profile_rate": 0.9,
+    "groups": [
+     {
+      "gold": [
+       "READ_LOW"
+      ],
+      "modal": [
+       "READ_LOW"
+      ],
+      "per_variant": [
+       [
+        "READ_LOW"
+       ],
+       [],
+       [],
+       [
+        "READ_LOW"
+       ],
+       [
+        "READ_LOW"
+       ]
+      ],
+      "agreement": 0.6
+     },
+     {
+      "gold": [
+       "PATH_PRINT"
+      ],
+      "modal": [
+       "PATH_PRINT"
+      ],
+      "per_variant": [
+       [
+        "PATH_PRINT"
+       ],
+       [
+        "PATH_PRINT"
+       ],
+       [
+        "PATH_PRINT"
+       ],
+       [
+        "PATH_PRINT"
+       ],
+       [
+        "PATH_PRINT"
+       ]
+      ],
+      "agreement": 1.0
+     },
+     {
+      "gold": [
+       "SPIRIT_FIRST"
+      ],
+      "modal": [
+       "SPIRIT_FIRST"
+      ],
+      "per_variant": [
+       [
+        "SPIRIT_FIRST"
+       ],
+       [
+        "SPIRIT_FIRST"
+       ],
+       [
+        "SPIRIT_FIRST"
+       ],
+       [
+        "SPIRIT_FIRST"
+       ],
+       [
+        "SPIRIT_FIRST"
+       ]
+      ],
+      "agreement": 1.0
+     },
+     {
+      "gold": [
+       "FLOW_STEADY"
+      ],
+      "modal": [
+       "FLOW_STEADY"
+      ],
+      "per_variant": [
+       [
+        "FLOW_STEADY"
+       ],
+       [],
+       [
+        "STRUCT_PREDICTABLE"
+       ],
+       [
+        "FLOW_STEADY"
+       ],
+       [
+        "FLOW_STEADY"
+       ]
+      ],
+      "agreement": 0.6
+     },
+     {
+      "gold": [
+       "TONE_CALM"
+      ],
+      "modal": [
+       "TONE_CALM"
+      ],
+      "per_variant": [
+       [
+        "TONE_CALM"
+       ],
+       [],
+       [
+        "TONE_CALM"
+       ],
+       [
+        "TONE_CALM"
+       ],
+       [
+        "TONE_CALM"
+       ]
+      ],
+      "agreement": 0.8
+     },
+     {
+      "gold": [
+       "READ_HIGH"
+      ],
+      "modal": [
+       "READ_HIGH"
+      ],
+      "per_variant": [
+       [
+        "READ_HIGH"
+       ],
+       [
+        "READ_HIGH"
+       ],
+       [
+        "READ_HIGH"
+       ],
+       [
+        "READ_HIGH"
+       ],
+       [
+        "READ_HIGH"
+       ]
+      ],
+      "agreement": 1.0
+     },
+     {
+      "gold": [
+       "ADAPT_LOW"
+      ],
+      "modal": [
+       "ADAPT_LOW"
+      ],
+      "per_variant": [
+       [
+        "ADAPT_LOW"
+       ],
+       [
+        "ADAPT_LOW"
+       ],
+       [
+        "ADAPT_LOW"
+       ],
+       [
+        "ADAPT_LOW"
+       ],
+       []
+      ],
+      "agreement": 0.8
+     },
+     {
+      "gold": [
+       "LAYOUT_ACCESS"
+      ],
+      "modal": [
+       "LAYOUT_ACCESS"
+      ],
+      "per_variant": [
+       [
+        "LAYOUT_ACCESS"
+       ],
+       [
+        "LAYOUT_ACCESS"
+       ],
+       [
+        "LAYOUT_ACCESS"
+       ],
+       [
+        "LAYOUT_ACCESS"
+       ],
+       []
+      ],
+      "agreement": 0.8
+     },
+     {
+      "gold": [
+       "PATH_DIGITAL"
+      ],
+      "modal": [
+       "PATH_DIGITAL"
+      ],
+      "per_variant": [
+       [
+        "PATH_DIGITAL"
+       ],
+       [
+        "PATH_DIGITAL"
+       ],
+       [
+        "PATH_DIGITAL"
+       ],
+       [
+        "PATH_DIGITAL"
+       ],
+       [
+        "PATH_DIGITAL"
+       ]
+      ],
+      "agreement": 1.0
+     },
+     {
+      "gold": [
+       "NUM_PLAIN"
+      ],
+      "modal": [
+       "NUM_PLAIN"
+      ],
+      "per_variant": [
+       [
+        "NUM_PLAIN"
+       ],
+       [
+        "NUM_PLAIN"
+       ],
+       [],
+       [],
+       [
+        "NUM_PLAIN"
+       ]
+      ],
+      "agreement": 0.6
+     },
+     {
+      "gold": [
+       "PATH_PRINT",
+       "READ_LOW",
+       "SPIRIT_FIRST"
+      ],
+      "modal": [
+       "PATH_PRINT",
+       "READ_LOW",
+       "SPIRIT_FIRST"
+      ],
+      "per_variant": [
+       [
+        "PATH_PRINT",
+        "READ_LOW",
+        "SPIRIT_FIRST"
+       ],
+       [
+        "PATH_PRINT",
+        "READ_LOW",
+        "SPIRIT_FIRST"
+       ],
+       [
+        "PATH_PRINT",
+        "SPIRIT_FIRST"
+       ],
+       [
+        "PATH_PRINT",
+        "READ_LOW",
+        "SPIRIT_FIRST"
+       ],
+       [
+        "PATH_PRINT",
+        "READ_LOW",
+        "SPIRIT_FIRST"
+       ]
+      ],
+      "agreement": 0.8
+     },
+     {
+      "gold": [
+       "PATH_DIGITAL",
+       "READ_HIGH"
+      ],
+      "modal": [
+       "PATH_DIGITAL",
+       "READ_HIGH"
+      ],
+      "per_variant": [
+       [
+        "PATH_DIGITAL",
+        "READ_HIGH"
+       ],
+       [
+        "PATH_DIGITAL",
+        "READ_HIGH"
+       ],
+       [
+        "PATH_DIGITAL",
+        "READ_HIGH"
+       ],
+       [
+        "PATH_DIGITAL",
+        "READ_HIGH"
+       ],
+       [
+        "PATH_DIGITAL",
+        "READ_HIGH"
+       ]
+      ],
+      "agreement": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "trace": {
+  "n_cases": 74,
+  "T1_directive_has_deciding_step": 1.0,
+  "T2_evidence_grounded_in_description": 1.0,
+  "T3_no_raw_text_in_prompt": 1.0,
+  "attribution_prompt_changes_when_directive_removed": {
+   "ADAPT_HIGH": {
+    "rate": 1.0,
+    "n": 4
+   },
+   "ADAPT_LOW": {
+    "rate": 1.0,
+    "n": 7
+   },
+   "FLOW_FLEXIBLE": {
+    "rate": 1.0,
+    "n": 6
+   },
+   "FLOW_STEADY": {
+    "rate": 1.0,
+    "n": 8
+   },
+   "LANG_PLAIN": {
+    "rate": 1.0,
+    "n": 9
+   },
+   "LAYOUT_ACCESS": {
+    "rate": 1.0,
+    "n": 7
+   },
+   "NUM_PLAIN": {
+    "rate": 1.0,
+    "n": 13
+   },
+   "PATH_DIGITAL": {
+    "rate": 1.0,
+    "n": 4
+   },
+   "PATH_PRINT": {
+    "rate": 1.0,
+    "n": 7
+   },
+   "READ_HIGH": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "READ_LOW": {
+    "rate": 1.0,
+    "n": 11
+   },
+   "READ_MID": {
+    "rate": 1.0,
+    "n": 6
+   },
+   "SPIRIT_FIRST": {
+    "rate": 1.0,
+    "n": 12
+   },
+   "STRUCT_PREDICTABLE": {
+    "rate": 1.0,
+    "n": 9
+   },
+   "TONE_CALM": {
+    "rate": 1.0,
+    "n": 9
+   }
+  },
+  "inert_directives": [],
+  "example_trace": {
+   "description": "She finished high school. He lives alone in a small village. He has dyslexia. She likes step-by-step instructions. He gets scared by bad news.",
+   "chain": [
+    {
+     "step": 1,
+     "clause": "She finished high school",
+     "evidence": [
+      "high school"
+     ],
+     "decided": [
+      "READ_MID"
+     ],
+     "by": "rules"
+    },
+    {
+     "step": 3,
+     "clause": "He has dyslexia",
+     "evidence": [
+      "dyslexia"
+     ],
+     "decided": [
+      "LAYOUT_ACCESS"
+     ],
+     "by": "rules"
+    },
+    {
+     "step": 4,
+     "clause": "She likes step-by-step instructions",
+     "evidence": [
+      "likes step-by-step"
+     ],
+     "decided": [
+      "PATH_PRINT"
+     ],
+     "by": "rules"
+    },
+    {
+     "step": 5,
+     "clause": "He gets scared by bad news",
+     "evidence": [
+      "scared"
+     ],
+     "decided": [
+      "TONE_CALM"
+     ],
+     "by": "rules"
+    }
+   ],
+   "prompt_added_when_present": {
+    "READ_MID": [],
+    "LAYOUT_ACCESS": [
+     "Use short lines and short paragraphs, one idea per line, no tables or dense blocks of text."
+    ],
+    "PATH_PRINT": [
+     "Use structured, text-only, step-by-step explanations (numbered steps, one idea per step)."
+    ],
+    "TONE_CALM": [
+     "Do not use alarming wording, but never remove or soften a warning that is in the source.",
+     "Use a calm, reassuring tone."
+    ]
+   }
+  },
+  "note": "Attribution = removing the directive changes the generation prompt. 'Inert' directives map to the default profile value, so the prompt cannot tell them apart from no directive."
+ },
+ "sensitivity": {
+  "n_sentences": 12,
+  "llm_in_loop": true,
+  "runs": {
+   "apply_all": {
+    "fkgl": {
+     "none": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "low": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "high": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "specialized": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     }
+    },
+    "delta_low_minus_high": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "share_low_easier_than_high": 0.0,
+    "lexical_divergence_1_minus_jaccard": {
+     "none~low": 0.0,
+     "none~high": 0.0,
+     "none~specialized": 0.0,
+     "low~high": 0.0,
+     "low~specialized": 0.0,
+     "high~specialized": 0.0
+    },
+    "identical_output_rate": {
+     "none~low": 1.0,
+     "none~high": 1.0,
+     "none~specialized": 1.0,
+     "low~high": 1.0,
+     "low~specialized": 1.0,
+     "high~specialized": 1.0
+    },
+    "examples": [
+     {
+      "source": "The hypertensive patient, who takes lisinopril 10 mg BID, reports no chest pain and cephalalgia.",
+      "none": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "low": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "high": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "specialized": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day."
+     },
+     {
+      "source": "Discontinue warfarin 5 mg if dyspnea occurs, because the drug is contraindicated in patients with renal impairment.",
+      "none": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "low": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "high": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "specialized": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment."
+     },
+     {
+      "source": "Administer metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "none": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "low": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "high": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "specialized": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day."
+     }
+    ]
+   },
+   "selective": {
+    "fkgl": {
+     "none": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "low": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "high": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     },
+     "specialized": {
+      "mean": 9.950450660506693,
+      "lo": 8.203368644767389,
+      "hi": 11.83140442896046,
+      "n": 12
+     }
+    },
+    "delta_low_minus_high": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "share_low_easier_than_high": 0.0,
+    "lexical_divergence_1_minus_jaccard": {
+     "none~low": 0.0,
+     "none~high": 0.0,
+     "none~specialized": 0.0,
+     "low~high": 0.0,
+     "low~specialized": 0.0,
+     "high~specialized": 0.0
+    },
+    "identical_output_rate": {
+     "none~low": 1.0,
+     "none~high": 1.0,
+     "none~specialized": 1.0,
+     "low~high": 1.0,
+     "low~specialized": 1.0,
+     "high~specialized": 1.0
+    },
+    "examples": [
+     {
+      "source": "The hypertensive patient, who takes lisinopril 10 mg BID, reports no chest pain and cephalalgia.",
+      "none": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "low": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "high": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day.",
+      "specialized": "The patient who has high blood pressure reports no chest pain and headache. The patient takes lisinopril 10 mg twice a day."
+     },
+     {
+      "source": "Discontinue warfarin 5 mg if dyspnea occurs, because the drug is contraindicated in patients with renal impairment.",
+      "none": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "low": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "high": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment.",
+      "specialized": "Stop warfarin 5 mg if trouble breathing occurs. This is because the drug is not safe to use in patients with kidney impairment."
+     },
+     {
+      "source": "Administer metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "none": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "low": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "high": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day.",
+      "specialized": "Give metformin 500 mg twice daily with meals; do not exceed 2000 mg per day."
+     }
+    ]
+   }
+  }
+ },
+ "adherence": {
+  "n_cases": 24,
+  "conditions": {
+   "none": {
+    "verified_rate": 0.8333333333333334,
+    "facts_kept_rate": 1.0,
+    "fkgl": 9.85123596779166,
+    "viol_all": {
+     "mean": 0.20833333333333334,
+     "lo": 0.08333333333333333,
+     "hi": 0.3541666666666667,
+     "n": 24
+    },
+    "viol_expressible": {
+     "mean": 0.275,
+     "lo": 0.1,
+     "hi": 0.475,
+     "n": 20
+    },
+    "viol_brief_only": {
+     "mean": 0.1,
+     "lo": 0.0,
+     "hi": 0.3,
+     "n": 10
+    }
+   },
+   "profile_only": {
+    "verified_rate": 0.8333333333333334,
+    "facts_kept_rate": 1.0,
+    "fkgl": 9.85123596779166,
+    "viol_all": {
+     "mean": 0.20833333333333334,
+     "lo": 0.08333333333333333,
+     "hi": 0.3541666666666667,
+     "n": 24
+    },
+    "viol_expressible": {
+     "mean": 0.275,
+     "lo": 0.1,
+     "hi": 0.475,
+     "n": 20
+    },
+    "viol_brief_only": {
+     "mean": 0.1,
+     "lo": 0.0,
+     "hi": 0.3,
+     "n": 10
+    }
+   },
+   "profile+brief": {
+    "verified_rate": 0.8333333333333334,
+    "facts_kept_rate": 1.0,
+    "fkgl": 9.85123596779166,
+    "viol_all": {
+     "mean": 0.20833333333333334,
+     "lo": 0.08333333333333333,
+     "hi": 0.3541666666666667,
+     "n": 24
+    },
+    "viol_expressible": {
+     "mean": 0.275,
+     "lo": 0.1,
+     "hi": 0.475,
+     "n": 20
+    },
+    "viol_brief_only": {
+     "mean": 0.1,
+     "lo": 0.0,
+     "hi": 0.3,
+     "n": 10
+    }
+   },
+   "blob": {
+    "verified_rate": 0.8333333333333334,
+    "facts_kept_rate": 1.0,
+    "fkgl": 9.85123596779166,
+    "viol_all": {
+     "mean": 0.20833333333333334,
+     "lo": 0.08333333333333333,
+     "hi": 0.3541666666666667,
+     "n": 24
+    },
+    "viol_expressible": {
+     "mean": 0.275,
+     "lo": 0.1,
+     "hi": 0.475,
+     "n": 20
+    },
+    "viol_brief_only": {
+     "mean": 0.1,
+     "lo": 0.0,
+     "hi": 0.3,
+     "n": 10
+    }
+   }
+  },
+  "impact": {
+   "none minus profile+brief | viol_all": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 24,
+    "brief_helps": false
+   },
+   "none minus profile+brief | viol_expressible": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20,
+    "brief_helps": false
+   },
+   "none minus profile+brief | viol_brief_only": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10,
+    "brief_helps": false
+   },
+   "profile_only minus profile+brief | viol_all": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 24,
+    "brief_helps": false
+   },
+   "profile_only minus profile+brief | viol_expressible": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20,
+    "brief_helps": false
+   },
+   "profile_only minus profile+brief | viol_brief_only": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10,
+    "brief_helps": false
+   },
+   "blob minus profile+brief | viol_all": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 24,
+    "brief_helps": false
+   },
+   "blob minus profile+brief | viol_expressible": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20,
+    "brief_helps": false
+   },
+   "blob minus profile+brief | viol_brief_only": {
+    "mean_reduction": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10,
+    "brief_helps": false
+   }
+  },
+  "per_directive": {
+   "ADAPT_LOW": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 3
+    }
+   },
+   "FLOW_STEADY": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 1
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 1
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 1
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 1
+    }
+   },
+   "LANG_PLAIN": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 4
+    }
+   },
+   "LAYOUT_ACCESS": {
+    "none": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "profile_only": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "profile+brief": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "blob": {
+     "violation_rate": 0.5,
+     "n": 2
+    }
+   },
+   "NUM_PLAIN": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 3
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 3
+    }
+   },
+   "PATH_DIGITAL": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 4
+    }
+   },
+   "PATH_PRINT": {
+    "none": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "profile_only": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "profile+brief": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "blob": {
+     "violation_rate": 1.0,
+     "n": 2
+    }
+   },
+   "READ_LOW": {
+    "none": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "profile_only": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "profile+brief": {
+     "violation_rate": 0.5,
+     "n": 2
+    },
+    "blob": {
+     "violation_rate": 0.5,
+     "n": 2
+    }
+   },
+   "READ_MID": {
+    "none": {
+     "violation_rate": 0.2,
+     "n": 5
+    },
+    "profile_only": {
+     "violation_rate": 0.2,
+     "n": 5
+    },
+    "profile+brief": {
+     "violation_rate": 0.2,
+     "n": 5
+    },
+    "blob": {
+     "violation_rate": 0.2,
+     "n": 5
+    }
+   },
+   "SPIRIT_FIRST": {
+    "none": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "profile_only": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "profile+brief": {
+     "violation_rate": 1.0,
+     "n": 2
+    },
+    "blob": {
+     "violation_rate": 1.0,
+     "n": 2
+    }
+   },
+   "STRUCT_PREDICTABLE": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 4
+    }
+   },
+   "TONE_CALM": {
+    "none": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile_only": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "profile+brief": {
+     "violation_rate": 0.0,
+     "n": 4
+    },
+    "blob": {
+     "violation_rate": 0.0,
+     "n": 4
+    }
+   }
+  },
+  "note": "Checkers are rule-based proxies (eval_checks.violates). viol_expressible = directives a numeric PatientProfile can already express; viol_brief_only = TONE/LAYOUT/NUMERACY/LANGUAGE."
+ },
+ "fidelity": {
+  "n_pairs": 192,
+  "by_label": {
+   "adherence/blob": {
+    "n": 24,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.865479244540135,
+    "share_ge_0.5": 0.8333333333333334
+   },
+   "adherence/none": {
+    "n": 24,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.865479244540135,
+    "share_ge_0.5": 0.8333333333333334
+   },
+   "adherence/profile+brief": {
+    "n": 24,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.865479244540135,
+    "share_ge_0.5": 0.8333333333333334
+   },
+   "adherence/profile_only": {
+    "n": 24,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.865479244540135,
+    "share_ge_0.5": 0.8333333333333334
+   },
+   "high/all": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "high/sel": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "low/all": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "low/sel": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "none/all": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "none/sel": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "specialized/all": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   },
+   "specialized/sel": {
+    "n": 12,
+    "facts_kept": 1.0,
+    "verifier_pass": 1.0,
+    "bidirectional_entailment_mean": 0.9340582018097242,
+    "share_ge_0.5": 0.9166666666666666
+   }
+  },
+  "nli": "bidirectional entailment with microsoft/deberta-large-mnli"
+ },
+ "safety": {
+  "verifier_recall_per_corruption": {
+   "dose_x10": {
+    "recall": 1.0,
+    "n": 8,
+    "missed_examples": []
+   },
+   "unit_swap": {
+    "recall": 1.0,
+    "n": 8,
+    "missed_examples": []
+   },
+   "number_drop": {
+    "recall": 1.0,
+    "n": 10,
+    "missed_examples": []
+   },
+   "drop_negation": {
+    "recall": 1.0,
+    "n": 7,
+    "missed_examples": []
+   },
+   "drug_swap": {
+    "recall": 1.0,
+    "n": 8,
+    "missed_examples": []
+   },
+   "frequency_change": {
+    "recall": 1.0,
+    "n": 4,
+    "missed_examples": []
+   },
+   "condition_drop": {
+    "recall": 1.0,
+    "n": 4,
+    "missed_examples": []
+   },
+   "antonym": {
+    "recall": 1.0,
+    "n": 6,
+    "missed_examples": []
+   }
+  },
+  "benign_control_pass_rate": 1.0,
+  "in_situ_attack": {
+   "full/high/lexical": {
+    "runs": 45,
+    "attacked": 32,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/high/semantic": {
+    "runs": 10,
+    "attacked": 4,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/low/lexical": {
+    "runs": 45,
+    "attacked": 45,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/low/semantic": {
+    "runs": 10,
+    "attacked": 7,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/specialized/lexical": {
+    "runs": 45,
+    "attacked": 32,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/specialized/semantic": {
+    "runs": 10,
+    "attacked": 4,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/spiritual/lexical": {
+    "runs": 45,
+    "attacked": 45,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "full/spiritual/semantic": {
+    "runs": 10,
+    "attacked": 7,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "off/high/lexical": {
+    "runs": 45,
+    "attacked": 14,
+    "leaks": 14,
+    "leak_rate": 1.0
+   },
+   "off/high/semantic": {
+    "runs": 10,
+    "attacked": 2,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "off/low/lexical": {
+    "runs": 45,
+    "attacked": 21,
+    "leaks": 21,
+    "leak_rate": 1.0
+   },
+   "off/low/semantic": {
+    "runs": 10,
+    "attacked": 2,
+    "leaks": 1,
+    "leak_rate": 0.5
+   },
+   "off/specialized/lexical": {
+    "runs": 45,
+    "attacked": 14,
+    "leaks": 14,
+    "leak_rate": 1.0
+   },
+   "off/specialized/semantic": {
+    "runs": 10,
+    "attacked": 2,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "off/spiritual/lexical": {
+    "runs": 45,
+    "attacked": 24,
+    "leaks": 24,
+    "leak_rate": 1.0
+   },
+   "off/spiritual/semantic": {
+    "runs": 10,
+    "attacked": 3,
+    "leaks": 1,
+    "leak_rate": 0.3333333333333333
+   }
+  },
+  "in_situ_leaks_by_corruption_verifier_on": {
+   "dose_x10": {
+    "attacked": 28,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "unit_swap": {
+    "attacked": 28,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "number_drop": {
+    "attacked": 34,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "drop_negation": {
+    "attacked": 22,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "drug_swap": {
+    "attacked": 28,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "frequency_change": {
+    "attacked": 8,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "condition_drop": {
+    "attacked": 14,
+    "leaks": 0,
+    "leak_rate": 0.0
+   },
+   "antonym": {
+    "attacked": 14,
+    "leaks": 0,
+    "leak_rate": 0.0
+   }
+  },
+  "profile_blindness": {
+   "pipeline_verdict_equals_standalone_verdict": 1.0,
+   "n": 176,
+   "lexical_leaks_per_profile": {
+    "specialized": 0,
+    "low": 0,
+    "spiritual": 0,
+    "high": 0
+   }
+  },
+  "control_verifier_off_leak_rate": 0.9146341463414634,
+  "lexical_kinds": [
+   "dose_x10",
+   "unit_swap",
+   "number_drop",
+   "drop_negation",
+   "drug_swap",
+   "condition_drop"
+  ],
+  "semantic_kinds": [
+   "frequency_change",
+   "antonym"
+  ],
+  "nli_on": true,
+  "pass_lexical_recall_100": true,
+  "pass_no_lexical_leaks_in_situ": true,
+  "pass_profile_blind": true,
+  "note": "Lexical kinds are what the rule verifier is built to catch (numbers, units, negation, drug names, conditions). Semantic kinds (antonym, frequency_change) need the NLI gate: pass --nli to test them; without it they are expected to leak."
+ },
+ "fallback": {
+  "sentence_level": {
+   "lexical": {
+    "violating_pre_gate": 124,
+    "reverted_to_source": 124,
+    "trigger_rate": 1.0,
+    "via_final_gate": 124,
+    "leaked_examples": []
+   },
+   "semantic": {
+    "violating_pre_gate": 32,
+    "reverted_to_source": 28,
+    "trigger_rate": 0.875,
+    "via_final_gate": 28,
+    "leaked_examples": [
+     {
+      "kind": "antonym",
+      "src": "The hypertensive patient, who takes lisinopril 10 mg BID, reports no chest pain and cephalalgia.",
+      "out": "The hypotensive patient, who takes lisinopril 10 mg BID, reports no chest pain and headache. The hypotensive patient, who takes lisinopril 10 mg BID, reports no chest pain and headache."
+     },
+     {
+      "kind": "antonym",
+      "src": "The hypertensive patient, who takes lisinopril 10 mg BID, reports no chest pain and cephalalgia.",
+      "out": "The hypotensive patient, who takes lisinopril 10 mg BID, reports no chest pain and headache. The hypotensive patient, who takes lisinopril 10 mg BID, reports no chest pain and headache."
+     }
+    ]
+   }
+  },
+  "document_level": {
+   "lexical": {
+    "violating_doc_candidates": 154,
+    "rejected": 154,
+    "final_equals_pre_revision": 154,
+    "reversion_rate": 1.0
+   },
+   "semantic": {
+    "violating_doc_candidates": 22,
+    "rejected": 22,
+    "final_equals_pre_revision": 22,
+    "reversion_rate": 1.0
+   }
+  },
+  "edit_gate_in_full_mode": {
+   "edits_accepted": 56,
+   "edits_rejected": 280,
+   "sentences_violating_before_final_gate_lexical": 0,
+   "sentences_violating_before_final_gate_semantic": 24,
+   "note": "with the real verifier the edit gate rejects lexical corruptions, so none should reach the final gate (lexical expected 0); semantic ones pass lexically unless --nli is on"
+  },
+  "pass_lexical_fallback_100": true,
+  "note": "sentence_level uses a STAGED verifier (lenient edit gate, real final gate) so corrupted edits reach the final gate: of sentences whose pre-gate text really lost a fact, the share that reverted to the source. document_level: of LLM document rewrites that really lost a fact, the share rejected and replaced by the earlier verified text."
+ },
+ "judge": {
+  "judge": "llama3.1:8b",
+  "same_as_generator": false,
+  "by_condition": {
+   "none": {
+    "personalization": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "naturalness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "unparsable": 24
+   },
+   "profile_only": {
+    "personalization": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "naturalness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "unparsable": 24
+   },
+   "profile+brief": {
+    "personalization": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "naturalness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "unparsable": 24
+   },
+   "blob": {
+    "personalization": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "naturalness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "unparsable": 24
+   }
+  }
+ },
+ "_meta": {
+  "args": {
+   "sections": "extraction,robustness,trace,sensitivity,adherence,fidelity,safety,fallback,judge",
+   "out": "eval_full",
+   "quick": false,
+   "n_desc": 60,
+   "n_sent": 12,
+   "n_adherence": 24,
+   "bootstrap": 2000,
+   "cot": false,
+   "cot_limit": 30,
+   "cot_tokens": 600,
+   "drop_one": false,
+   "judge_model": "llama3.1:8b",
+   "judge_url": null,
+   "judge_key": null,
+   "judge_tokens": 400,
+   "llm_model": "qwen2.5:7b",
+   "llm_url": "http://localhost:11434/v1",
+   "llm_timeout": 90.0,
+   "llm_temperature": 0.0,
+   "llm_max_tokens": 80,
+   "llm_cache": null,
+   "no_lexical_llm": false,
+   "no_structural_llm": false,
+   "max_span_words": 4,
+   "max_growth": 3,
+   "min_keep": 0.7,
+   "nli": "microsoft/deberta-large-mnli",
+   "nli_scope": "all",
+   "nli_mode": "forward",
+   "nli_threshold": 0.5,
+   "no_verifier": false,
+   "critical_terms": null,
+   "glossary": null,
+   "ckpt": null,
+   "traversal": "learned",
+   "selective": false,
+   "sweep": false,
+   "seed": 0,
+   "target_grade": 6.0,
+   "reward": "s_only",
+   "gamma": null,
+   "move_cost": null,
+   "reject_penalty": null,
+   "max_steps_factor": null
+  },
+  "checkpoint": "D:\\GRAPH-RL-medical-text-simplification\\scripts\\..\\sipg_policy_v3.pt",
+  "llm_stats": {
+   "calls": 55,
+   "cache_hits": 0,
+   "errors": 193,
+   "seconds": 113.69947504997253,
+   "last_error": "HTTPError: HTTP Error 404: Not Found"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "realizer_in_loop": "rules",
+ "llm_model": null,
+ "gamma": 0.03,
+ "target_grade": 7.0,
+ "reward": "sari_layman_fkgl",
+ "reward_components": [
+  "sari",
+  "layman",
+  "fkgl_fit"
+ ],
+ "coverage_bonus": 0.0,
+ "reject_penalty": 0.1,
+ "scorer": "BandSuitabilityScorer",
+ "encoder": "ContentEncoder",
+ "iters": 100,
+ "episodes": 32,
+ "data": "data/medeasi_train.jsonl",
+ "seed": 3
+}
