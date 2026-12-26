@@ -15,7 +15,7 @@ def main():
     ap.add_argument("--llm-model", help="Ollama model, e.g. gpt-oss. Without it only the rules are used")
     ap.add_argument("--llm-url", default="http://localhost:11434/v1")
     ap.add_argument("--profile", default="balanced")
-  
+    
     a = ap.parse_args()
     csv.field_size_limit(10**8)
     with open(a.input, encoding="utf-8-sig", newline="") as f:
