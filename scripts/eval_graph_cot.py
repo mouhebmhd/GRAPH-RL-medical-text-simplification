@@ -2,8 +2,8 @@
 
   python scripts/eval_graph_cot.py --quick                                   # fast smoke run, no LLM
   python scripts/eval_graph_cot.py                                           # all sections that need no LLM
-  python scripts/eval_graph_cot.py --llm-model qwen2.5:7b --cot --drop-one   # + chain-of-thought extraction + brief ablation
-  python scripts/eval_graph_cot.py --llm-model qwen2.5:7b --judge-model llama3.1:8b --nli microsoft/deberta-large-mnli
+  python scripts/eval_graph_cot.py --llm-model gpt-ossb --cot --drop-one   # + chain-of-thought extraction + brief ablation
+  python scripts/eval_graph_cot.py --llm-model gpt-ossb --judge-model llama3.1:8b --nli microsoft/deberta-large-mnli
 
 Sections (--sections a,b,c ; default = all):
   extraction   graph faithfulness: directive P/R/F1 vs construction-time gold, clause-level, injection handling      [no LLM]

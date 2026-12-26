@@ -1,7 +1,7 @@
 {
  "meta": {
   "realizer_in_loop": "llm",
-  "llm_model": "qwen2.5:7b-instruct",
+  "llm_model": "gpt-oss",
   "allow_llm_structure": false,
   "gamma": 0.03,
   "coverage_bonus": 0.0,

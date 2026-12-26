@@ -13,7 +13,7 @@ if __name__ == "__main__":
     ap.add_argument("--ckpt", default="sipg_policy.pt")
     ap.add_argument("--profile", default=None, help=f"preset ({', '.join(PRESETS)}), a .json file, or inline JSON")
     ap.add_argument("--revise", action="store_true", help="try one document-level LLM revision under the profile (needs --llm-model)")
-    ap.add_argument("--llm-model", default=None, help="e.g. qwen2.5:7b-instruct (Ollama); enables the hybrid realizer")
+    ap.add_argument("--llm-model", default=None, help="e.g. gpt-oss (Ollama); enables the hybrid realizer")
     ap.add_argument("--llm-url", default="http://localhost:11434/v1")
     ap.add_argument("--selective", action="store_true", help="let the policy skip operations (default: apply ALL operations, merged)")
     a = ap.parse_args()

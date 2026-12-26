@@ -2,7 +2,7 @@
 
   python scripts/eval_suite.py prereg --out eval                         # 1. freeze the primary metric + pass/fail criteria
   python scripts/eval_suite.py d3     --nli hf                           # 2. verifier recall with NLI on/off (no dataset needed)
-  python scripts/eval_suite.py gates  --split test --limit 150 --out eval --nli hf --llm-model qwen2.5:7b-instruct
+  python scripts/eval_suite.py gates  --split test --limit 150 --out eval --nli hf --llm-model gpt-oss
   python scripts/eval_suite.py run    --split test --limit 0   --out eval --nli hf --ckpts runs/v2/policy_seed0.pt,...,policy_seed4.pt
   python scripts/eval_suite.py audit  --out eval --audit-labels eval/audit_gold_labeled.csv   # 3. summarise manual G3 labels
 
@@ -824,7 +824,7 @@ def main():
     ap.add_argument("--systems", default=",".join(SYSTEMS))
     ap.add_argument("--ckpts", default=",".join(f"runs/v3/policy_seed{i}.pt" for i in range(5)), help="comma-separated; 5 seeds by default (train: scripts/train_policy.py --seeds 0,1,2,3,4 --out runs/v3)")
     ap.add_argument("--llm-url", default="http://localhost:11434/v1")
-    ap.add_argument("--llm-model", default="qwen2.5:7b-instruct", help="'none' skips every LLM system")
+    ap.add_argument("--llm-model", default="gpt-oss", help="'none' skips every LLM system")
     ap.add_argument("--llm-key", default=None)
     ap.add_argument("--llm-timeout", type=int, default=120)
     ap.add_argument("--llm-cache", default=None)

@@ -34,7 +34,7 @@ SIPG_MEDEASI_JSONL=medeasi_test.jsonl pytest tests/test_reward_ordering.py -s   
 python scripts/run_injection.py --jsonl medeasi_test.jsonl --base source --n 500  # P0.3 / G4: swap_drug injected >= 9, caught == injected
 python scripts/train_seeds.py --jsonl medeasi_train.jsonl --seeds 0,1,2,3,4 --out-pattern sipg_policy_v3_seed{seed}.pt
 python scripts/run_eval.py --jsonl medeasi_test.jsonl --limit 0 --seeds 0,1,2,3,4 --ckpt-pattern "sipg_policy_v3_seed{seed}.pt" \
-       --fidelity bertscore --nli microsoft/deberta-large-mnli --llm-model qwen2.5:7b-instruct --compare-to greedy --out eval_out
+       --fidelity bertscore --nli microsoft/deberta-large-mnli --llm-model gpt-oss --compare-to greedy --out eval_out
 python scripts/run_ablations.py --ablate all --nli microsoft/deberta-large-mnli --seeds 0,1,2
 ```
 Re-run your G3 (gold rejections) after P0.2: if the 28 number/dose rejections do not drop, they are real and the verifier is stricter than the annotators.
@@ -80,7 +80,7 @@ enforces this (verifier signature + source contain no "profile"; verdict depends
 
 ```
 python scripts/demo.py "The patient takes lisinopril 10 mg BID ..." --profile low_literacy
-python scripts/demo.py "..." --profile spiritual_first --revise --llm-model qwen2.5:7b-instruct
+python scripts/demo.py "..." --profile spiritual_first --revise --llm-model gpt-oss
 python scripts/demo.py "..." --profile '{"core_proficiency":0.2,"coherence_need":"steady"}'
 python scripts/profile_eval.py --jsonl medeasi_test.jsonl --src-field Expert --limit 100 --out eval_profile
 python -m pytest tests/test_patient_profile.py -q
@@ -176,7 +176,7 @@ under the result shows the same terms, and the **Explain medical terms** checkbo
 * Terms are matched in the *output* text, so a term the rewriter replaced (e.g. "dyspnea" -> "trouble breathing") is not shown; the plain
   wording that remains is (e.g. "high blood pressure", "kidney"). In the tracked-changes view a multi-word term that straddles an
   edit boundary is not underlined; the clean view always is.
-* Default dashboard model is now `qwen2.5:7b-instruct`.
+* Default dashboard model is now `gpt-oss`.
 * Tests: `tests/test_glossary.py`.
 
 ## What is NOT here (needs network/data that the build sandbox lacked)

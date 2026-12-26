@@ -3,7 +3,7 @@ targets (FKGL in band, RVS, RTS), the verifier pass rate, and a verifier-blindne
 
   python scripts/profile_eval.py                                   # built-in sentences, rules realizer, all presets
   python scripts/profile_eval.py --jsonl medeasi_test.jsonl --src-field Expert --limit 100 --out eval_profile
-  python scripts/profile_eval.py --presets low_literacy,balanced --llm-model qwen2.5:7b-instruct --revise
+  python scripts/profile_eval.py --presets low_literacy,balanced --llm-model gpt-oss --revise
 """
 import argparse, csv, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))

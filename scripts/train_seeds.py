@@ -2,7 +2,7 @@
 
   python scripts/train_seeds.py --seeds 0,1,2,3,4 --iters 120 --out-pattern sipg_policy_v3_seed{seed}.pt            # synthetic (machinery only)
   python scripts/train_seeds.py --jsonl medeasi_train.jsonl --seeds 0,1,2,3,4 --out-pattern ...                      # real sentences
-  python scripts/train_seeds.py ... --realizer hybrid --llm-model qwen2.5:7b-instruct --max-llm-calls 20000          # B4(a): LLM in the loop
+  python scripts/train_seeds.py ... --realizer hybrid --llm-model gpt-oss --max-llm-calls 20000          # B4(a): LLM in the loop
 With --realizer rules (default) the policy is trained against the rule realizer: any LLM mode at inference is then an
 inference-time AUGMENTATION, not something the policy optimised for (state that in the paper)."""
 import argparse, json, os, sys, time
@@ -25,7 +25,7 @@ def main():
     ap.add_argument("--out-pattern", default="sipg_policy_v3_seed{seed}.pt")
     ap.add_argument("--reward", default="s_only"); ap.add_argument("--gamma", type=float, default=None)
     ap.add_argument("--realizer", default="rules", choices=["rules", "hybrid"])
-    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="gpt-oss")
     ap.add_argument("--llm-key", default=None); ap.add_argument("--max-llm-calls", type=int, default=20000)
     ap.add_argument("--cache", default=None, help="(unused placeholder) LLM answers are cached in memory per run")
     a = ap.parse_args()

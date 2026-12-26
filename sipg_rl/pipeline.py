@@ -10,6 +10,8 @@ from .prompts import PromptInstantiator
 from .realize import RuleRealizer
 from .scoring import FeatureSuitabilityScorer, ConceptEncoder
 from .verifier import FidelityVerifier
+from .fluency import default_gate
+from .explain import add_definitions
 from .model import SIPGPolicy
 from .baselines import (LearnedPolicy, LearnedThenSweep, RandomPolicy, GreedyReadabilityPolicy, InvokeAllPolicy)
 from .glossary import collect as collect_terms
@@ -28,7 +30,7 @@ def default_parts(target_grade=6.0, cfg=None, nli=None, realizer=None, scorer=No
     return dict(nlp=nlp, builder=GraphBuilder(nlp, inst), scorer=scorer or FeatureSuitabilityScorer(target_grade),
                 encoder=encoder or ConceptEncoder(), verifier=FidelityVerifier(nli=nli, enabled=verifier_enabled),
                 realizer=_rz, cfg=cfg or EnvConfig(),
-                fidelity=fidelity, calibration=calibration)
+                fidelity=fidelity, calibration=calibration, fluency=default_gate())
 
 
 OP_LABELS = {
@@ -138,6 +140,8 @@ class SIPGRL:
                 rv["violations"] = vr.violations
                 if not vr.ok:
                     rv["reason"] = "rejected by verifier"
+                elif p.get("fluency") is not None and not p["fluency"].ok(source, res.text, cand):
+                    rv["reason"] = "rejected: fluency drop"
                 elif not profile.spiritual_first and len(new.reasons) > len(rep.reasons):
                     rv["reason"] = "revision did not improve the profile targets"
                 else:
@@ -149,7 +153,7 @@ class SIPGRL:
 
     def _simplify(self, text: str, apply_all: bool, p) -> SimplifyResult:
         doc = p["nlp"](text)
-        outs, records = [], []
+        outs, records, seen = [], [], set()
         for sent in doc.sents:
             if not sent.text.strip():
                 continue
@@ -173,6 +177,7 @@ class SIPGRL:
                 env.trail[-1]["driver"] = getattr(pol, "last_driver", "policy")
             final = p["verifier"].check(env.src, env.text, use_nli=True)
             out = env.text if final.ok else env.src       # hard safety fallback: never emit unverified text
+            out, explanations = add_definitions(env.src, out, seen, env.flu)
             outs.append(out)
             nodes, edges = graph_json(g)
             steps, prev, ops, skipped, rejected = [], env.src, [], [], []
@@ -198,7 +203,7 @@ class SIPGRL:
             records.append(dict(graph=dict(nodes=nodes, edges=edges), steps=steps, operations=ops,
                                 skipped=skipped, rejected=rejected, final_rejected=not final.ok,
                                 final_verdict="pass" if final.ok else "fallback", fallback=not final.ok,
-                                n_moves=env.n_move, n_invokes=env.n_inv, source=env.src, output=out, verified=final.ok, violations=final.violations,
+                                explanations=explanations, n_moves=env.n_move, n_invokes=env.n_inv, source=env.src, output=out, verified=final.ok, violations=final.violations,
                                 S_before=env.S0, S_after=env.S if final.ok else env.S0, sim=env.sim,
                                 trail=[t for t in env.trail if t["action"] == "INVOKE"]))
         text_out = " ".join(outs)

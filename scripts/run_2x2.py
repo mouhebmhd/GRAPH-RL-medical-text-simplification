@@ -8,7 +8,7 @@ from sipg_rl.twobytwo import summarize, run_cell, fmt_table
 
 ap = add_common(argparse.ArgumentParser())
 ap.add_argument("--strong", default="stand-in", choices=["stand-in", "llm"])
-ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="gpt-oss")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 S, llm, kind = sentences(a), None, "strong"

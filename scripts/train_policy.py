@@ -1,7 +1,7 @@
 """Train SIPG-RL policies with the corrected reward, several seeds, optional LLM realizer in the loop.
 
   python scripts/train_policy.py --seeds 0,1,2,3,4 --iters 60 --out runs/v2                    # rule realizer (fast)
-  python scripts/train_policy.py --seeds 0,1,2 --realizer llm --llm-model qwen2.5:7b-instruct \
+  python scripts/train_policy.py --seeds 0,1,2 --realizer llm --llm-model gpt-oss \
          --llm-cache runs/llm_cache.jsonl --iters 30 --out runs/v2_llm                          # LLM in the loop (slow, cached)
 
 What changed vs the first pilot (see README, "Model fixes"):
@@ -67,7 +67,7 @@ def main():
     ap.add_argument("--realizer", choices=["rules", "llm"], default="rules")
     ap.add_argument("--allow-llm-structure", action="store_true", help="let the LLM touch CCOMP/ACL clauses (off by default)")
     ap.add_argument("--llm-url", default="http://localhost:11434/v1")
-    ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+    ap.add_argument("--llm-model", default="gpt-oss")
     ap.add_argument("--llm-key", default=None)
     ap.add_argument("--llm-timeout", type=int, default=120)
     ap.add_argument("--llm-cache", default=None, help="persistent JSONL cache: strongly recommended for --realizer llm")

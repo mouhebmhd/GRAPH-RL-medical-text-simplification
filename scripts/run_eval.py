@@ -1,7 +1,7 @@
 """P1/P2 evaluation orchestrator: 8 systems, diagnostics, CIs, seeds, audit trail.
 
   python scripts/run_eval.py --jsonl medeasi_test.jsonl --limit 200 --seeds 0,1,2,3,4 \
-        --ckpt-pattern "sipg_policy_v3_seed{seed}.pt" --llm-model qwen2.5:7b-instruct --out eval_out
+        --ckpt-pattern "sipg_policy_v3_seed{seed}.pt" --llm-model gpt-oss --out eval_out
 
 Systems:  copy | random | invoke_all | greedy (graph traversals + rule realizer, no learning)
           rules  = learned policy + rule realizer        llm    = learned policy + free-form LLM realizer (+ sweep)
@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--seeds", default="0")
     ap.add_argument("--systems", default=",".join(ALL)); ap.add_argument("--compare-to", default="greedy")
     ap.add_argument("--ckpt", default="sipg_policy_v3.pt"); ap.add_argument("--ckpt-pattern", default=None)
-    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="gpt-oss")
     ap.add_argument("--llm-key", default=None); ap.add_argument("--llm-timeout", type=int, default=120); ap.add_argument("--no-llm", action="store_true")
     ap.add_argument("--llm-cache", default=None); ap.add_argument("--nli", default=None); ap.add_argument("--fidelity", default="soft", choices=["soft", "bertscore"])
     ap.add_argument("--band", type=float, nargs=2, default=[6, 8]); ap.add_argument("--out", default="eval_out")

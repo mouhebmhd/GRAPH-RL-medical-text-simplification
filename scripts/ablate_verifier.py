@@ -1,6 +1,6 @@
 """Task 1 - Table 2: strong realizer WITHOUT verifier/fallback vs WITH, scored by the same deterministic post-hoc checker.
     python scripts/ablate_verifier.py                      # offline: strong = unsafe stand-in realizer, synthetic sentences
-    python scripts/ablate_verifier.py --strong llm --llm-model qwen2.5:7b-instruct   # real LLM via Ollama (hybrid realizer)
+    python scripts/ablate_verifier.py --strong llm --llm-model gpt-oss   # real LLM via Ollama (hybrid realizer)
 Writes eval/table2.json and eval/table2.md."""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -9,7 +9,7 @@ from sipg_rl.twobytwo import summarize, run_cell, fmt_table
 
 ap = add_common(argparse.ArgumentParser())
 ap.add_argument("--strong", default="stand-in", choices=["stand-in", "llm"])
-ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="gpt-oss")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 S, llm = sentences(a), None

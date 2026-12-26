@@ -60,7 +60,7 @@ def analyse(path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true"); ap.add_argument("--file", default=None)
-    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+    ap.add_argument("--llm-url", default="http://localhost:11434/v1"); ap.add_argument("--llm-model", default="gpt-oss")
     a = ap.parse_args()
     if a.file:
         analyse(a.file)

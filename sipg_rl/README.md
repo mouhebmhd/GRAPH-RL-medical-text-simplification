@@ -107,7 +107,7 @@ under the result shows the same terms, and the **Explain medical terms** checkbo
 * Terms are matched in the *output* text, so a term the rewriter replaced (e.g. "dyspnea" -> "trouble breathing") is not shown; the plain
   wording that remains is (e.g. "high blood pressure", "kidney"). In the tracked-changes view a multi-word term that straddles an
   edit boundary is not underlined; the clean view always is.
-* Default dashboard model is now `qwen2.5:7b-instruct`.
+* Default dashboard model is now `gpt-oss`.
 * Tests: `tests/test_glossary.py`.
 
 ## What is NOT here (needs network/data that the build sandbox lacked)

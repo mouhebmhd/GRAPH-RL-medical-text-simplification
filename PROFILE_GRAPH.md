@@ -26,9 +26,9 @@ Only the directives reach the generation prompt. The raw text never does. The Fi
 
 ## Use
     python scripts/demo.py "<clinical text>" --profile-file patient.txt --show-profile-graph
-    python scripts/demo.py "<clinical text>" --profile-file patient.txt --profile-mode graph-cot --llm-model deepseek-r1:latest --cot-tokens 800
+    python scripts/demo.py "<clinical text>" --profile-file patient.txt --profile-mode graph-cot --llm-model gpt-oss --cot-tokens 800
     python scripts/profile_eval.py --descriptions patients.txt --profile-mode graph-rules   # vs --profile-mode blob
-    python -m sipg_rl.mcp_profile_server --llm-model deepseek-r1:latest                       # stdio MCP server
+    python -m sipg_rl.mcp_profile_server --llm-model gpt-oss                       # stdio MCP server
     python -m pytest tests/test_profile_graph.py -q
 
 MCP client config (Claude Desktop style):

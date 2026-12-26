@@ -2,7 +2,7 @@
 
     pip install datasets
     python scripts/eval_medeasi.py --split test --limit 200 --systems copy,rules,llm \
-           --llm-model qwen2.5:7b-instruct --out eval_medeasi
+           --llm-model gpt-oss --out eval_medeasi
 
 Fields used: Expert (source), Simple (reference); optional: expert_terms / layman_terms (term retention),
 expert_fk_grade / layman_fk_grade (cross-check of our readability formula). Offline: --jsonl file with the same keys.
@@ -143,7 +143,7 @@ def main():
     ap.add_argument("--systems", default="copy,rules,llm,reference")
     ap.add_argument("--ckpt", default="sipg_policy_v2.pt")
     ap.add_argument("--llm-url", default="http://localhost:11434/v1")
-    ap.add_argument("--llm-model", default="qwen2.5:7b-instruct")
+    ap.add_argument("--llm-model", default="gpt-oss")
     ap.add_argument("--llm-key", default=None)
     ap.add_argument("--llm-timeout", type=int, default=120)
     ap.add_argument("--train-ppo-iters", type=int, default=0, help="optional PPO on the train split first")

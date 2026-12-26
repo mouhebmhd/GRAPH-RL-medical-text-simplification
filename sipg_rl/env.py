@@ -40,7 +40,8 @@ class EnvConfig:
 
 class SimplifyEnv:
     def __init__(self, scorer, encoder, verifier, realizer, cfg: EnvConfig | None = None,
-                 fidelity=None, calibration=None):
+                 fidelity=None, calibration=None, fluency=None):
+        self.flu = fluency
         from .fidelity import SoftTokenFidelity
         from .reward import RewardCalibration
         self.scorer, self.enc, self.ver, self.rz = scorer, encoder, verifier, realizer
@@ -143,12 +144,15 @@ class SimplifyEnv:
             if changed:
                 new_text = self.st.render()
                 vr = self.ver.check(self.src, new_text, use_nli=False)
-                verdict = "pass" if vr.ok else "reject"
-                if not vr.ok:
+                violations = list(vr.violations)
+                if not violations and self.flu is not None and not self.flu.ok(self.src, self.text, new_text):
+                    violations = ["fluency drop"]
+                verdict = "reject" if violations else "pass"
+                if violations:
                     self.st.restore(snap)
                     self.n_reject += 1
                     r -= self.cfg.reject_penalty
-                    info = dict(event="rejected", violations=vr.violations)
+                    info = dict(event="rejected", violations=violations)
                 else:
                     S, sim, fid = self._score(new_text)
                     phi = self._phi(S, sim, fid)
@@ -202,4 +206,4 @@ def format_trail(env, with_prompts=False):
 def make_env(parts, cfg=None):
     """Build an env from default_parts(): the single place that wires scorer/encoder/verifier/realizer/fidelity."""
     return SimplifyEnv(parts["scorer"], parts["encoder"], parts["verifier"], parts["realizer"], cfg or parts.get("cfg"),
-                       fidelity=parts.get("fidelity"), calibration=parts.get("calibration"))
+                       fidelity=parts.get("fidelity"), calibration=parts.get("calibration"), fluency=parts.get("fluency"))

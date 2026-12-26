@@ -27,7 +27,7 @@ def preparse_env(argv=None):
 
 def add_runtime_args(ap, with_profile=True):
     g = ap.add_argument_group("LLM backend (OpenAI-compatible; Ollama by default)")
-    g.add_argument("--llm-model", default=None, help="e.g. deepseek-r1:latest. Enables the hybrid realizer (rules first, constrained LLM fallback)")
+    g.add_argument("--llm-model", default=None, help="e.g. gpt-oss. Enables the hybrid realizer (rules first, constrained LLM fallback)")
     g.add_argument("--llm-url", default=os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1"))
     g.add_argument("--llm-key", default=os.environ.get("LLM_API_KEY"), help="hosted APIs only (text leaves your machine - never use with real patient data)")
     g.add_argument("--llm-timeout", type=float, default=90.0)

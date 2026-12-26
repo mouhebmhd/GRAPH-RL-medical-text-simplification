@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--no-llm", action="store_true", help="disable the LLM rewriter option")
     ap.add_argument("--llm-url", default=os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1"),
                     help="OpenAI-compatible base URL (default: local Ollama)")
-    ap.add_argument("--llm-model", default=os.environ.get("LLM_MODEL", "qwen2.5:7b-instruct"))
+    ap.add_argument("--llm-model", default=os.environ.get("LLM_MODEL", "gpt-oss"))
     ap.add_argument("--llm-key", default=os.environ.get("LLM_API_KEY"), help="only for hosted APIs")
     a = ap.parse_args()
     cands = [a.ckpt] if a.ckpt else [os.path.join(ROOT, f) for f in ("sipg_policy_v2.pt", "sipg_policy_bonus.pt", "sipg_policy.pt")]

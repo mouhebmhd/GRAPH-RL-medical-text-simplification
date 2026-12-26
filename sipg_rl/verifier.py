@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from .lexicon import CRITICAL_TERMS, APPROVED_SUBS, NEGATION_CUES, UNITS, HEDGE_CUES, COND_CUES
-from . import numnorm
+from . import numnorm, constraints
 
 from .normalize import number_multiset, fmt   # P0.2: 50mg == 50 mg == 50 milligrams, 4,000 == 4000
 _WORD = re.compile(r"[a-z]+(?:n't)?|n't", re.I)
@@ -76,6 +76,7 @@ class FidelityVerifier:
         for term in ot:
             if term in self.terms and term not in st:
                 v.append(f"hallucinated critical term: {term}")
+        v.extend(constraints.violations(src, out))       # phi_7
         if use_nli and self.nli is not None and not v and (self.nli_scope == "all" or st or sn):
             e = self.nli(src, out).get("entailment", 1.0)            # dict with 'entailment' probability
             if self.nli_mode == "bidirectional":
